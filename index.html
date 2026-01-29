@@ -7,7 +7,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600&display=swap');
+        
+        .whimsical {
+            font-family: 'Caveat', cursive;
+        }
         
         body {
             font-family: 'Inter', sans-serif;
@@ -64,6 +68,9 @@
                 The Art of the
                 <span class="highlight-red">Non-Apology</span>
             </h1>
+            <p id="cycling-quote" class="text-2xl whimsical text-purple-200 mb-6 h-12 flex items-center justify-center transition-opacity duration-500">
+                "I'm sorry your obsession with turtles cost you a promotion."
+            </p>
             <p class="text-xl md:text-2xl mb-8 text-purple-100 leading-relaxed">
                 A statement in the form of an apology that does not express remorse for what was done or said, 
                 or assigns fault to those ostensibly receiving the apology.
@@ -370,6 +377,39 @@
         document.querySelectorAll('section').forEach(section => {
             observer.observe(section);
         });
+
+        // Cycling non-apology quotes
+        const nonApologies = [
+            "I'm sorry your obsession with turtles cost you a promotion.",
+            "I'm sorry you chose to interpret my flamethrower demonstration as 'aggressive.'",
+            "I apologize if your inability to appreciate experimental yodeling ruined our camping trip.",
+            "I regret that your fear of clowns prevented you from enjoying my surprise birthday party.",
+            "I'm sorry you feel that releasing 47 pigeons at your wedding was 'chaotic.'",
+            "I apologize that your outdated definition of 'appropriate office attire' conflicts with my Viking cosplay.",
+            "I'm sorry your attachment to your eyebrows made my chemistry experiment seem 'reckless.'",
+            "I regret that your narrow view of acceptable breakfast foods was offended by my pickle smoothie.",
+            "I'm sorry you weren't ready for my interpretive dance at your grandmother's funeral.",
+            "I apologize if your refusal to believe in my psychic powers made our séance awkward.",
+            "I'm sorry your so-called 'boundaries' prevented you from joining my 3 AM accordion practice.",
+            "I regret that your allergy to ferrets made my emotional support parade seem inconsiderate.",
+            "I'm sorry you felt threatened by my collection of antique ventriloquist dummies.",
+            "I apologize that your commitment to 'structural integrity' clashed with my indoor trampoline.",
+            "I'm sorry your limited understanding of art made my taxidermy gifts feel 'disturbing.'"
+        ];
+        
+        let currentQuoteIndex = 0;
+        const quoteElement = document.getElementById('cycling-quote');
+        
+        function cycleQuote() {
+            quoteElement.style.opacity = '0';
+            setTimeout(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % nonApologies.length;
+                quoteElement.textContent = nonApologies[currentQuoteIndex];
+                quoteElement.style.opacity = '1';
+            }, 500);
+        }
+        
+        setInterval(cycleQuote, 4000);
     </script>
 </body>
 </html>
